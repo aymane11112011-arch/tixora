@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Tixora | Statistiques{% endblock %}
+
+{% block content %}
+<section class="page-en-tete">
+  <p class="surtitre-section" data-i18n="ANALYSE DU SUPPORT">ANALYSE DU SUPPORT</p>
+  <h1 data-i18n="Statistiques des tickets">Statistiques des tickets</h1>
+  <p data-i18n="Une lecture claire des demandes, calculée depuis leurs statuts réels.">Une lecture claire des demandes, calculée depuis leurs statuts réels.</p>
+</section>
+
+<section class="carte carte-statistiques">
+  <div class="entete-section">
+    <div>
+      <p class="surtitre-section" data-i18n="ÉTAT ACTUEL">ÉTAT ACTUEL</p>
+      <h2 data-i18n="Répartition par statut">Répartition par statut</h2>
+    </div>
+    <span class="mise-a-jour" data-i18n="Données actualisées à l’ouverture">Données actualisées à l’ouverture</span>
+  </div>
+
+  <div class="contenu-statistiques">
+    <div
+      class="graphique-donut"
+      id="graphique-statistiques"
+      role="img"
+      aria-label="Répartition des tickets par statut"
+      data-i18n-aria-label="Répartition par statut"
+    >
+      <div class="centre-donut">
+        <strong id="total-statistiques">0</strong>
+        <span data-i18n="tickets au total">tickets au total</span>
+      </div>
+    </div>
+
+    <div class="legende-statistiques" aria-label="Détail des tickets par statut" data-i18n-aria-label="Détail des tickets par statut">
+      <article class="ligne-statistique">
+        <div class="entete-ligne-statistique">
+          <div class="identite-statut">
+            <span class="pastille-statut pastille-ouvert" aria-hidden="true"></span>
+            <span class="nom-statut"><span data-i18n="Ouverts">Ouverts</span><small data-i18n="En attente de prise en charge">En attente de prise en charge</small></span>
+          </div>
+          <div class="valeurs-statut">
+            <strong id="nombre-ouvert">0</strong>
+            <span class="unite-statut" data-i18n="tickets">tickets</span>
+            <span class="pourcentage-statut" id="pourcentage-ouvert">0,00 %</span>
+          </div>
+        </div>
+        <div
+          class="barre-statistique"
+          id="barre-ouvert"
+          role="progressbar"
+          aria-label="Part des tickets ouverts"
+          data-i18n-aria-label="Part des tickets ouverts"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-valuetext="0,00 %"
+        >
+          <span id="remplissage-ouvert"></span>
+        </div>
+      </article>
+      <article class="ligne-statistique">
+        <div class="entete-ligne-statistique">
+          <div class="identite-statut">
+            <span class="pastille-statut pastille-cours" aria-hidden="true"></span>
+            <span class="nom-statut"><span data-i18n="En cours">En cours</span><small data-i18n="Traitement en cours">Traitement en cours</small></span>
+          </div>
+          <div class="valeurs-statut">
+            <strong id="nombre-cours">0</strong>
+            <span class="unite-statut" data-i18n="tickets">tickets</span>
+            <span class="pourcentage-statut" id="pourcentage-cours">0,00 %</span>
+          </div>
+        </div>
+        <div
+          class="barre-statistique"
+          id="barre-cours"
+          role="progressbar"
+          aria-label="Part des tickets en cours"
+          data-i18n-aria-label="Part des tickets en cours"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-valuetext="0,00 %"
+        >
+          <span id="remplissage-cours"></span>
+        </div>
+      </article>
+      <article class="ligne-statistique">
+        <div class="entete-ligne-statistique">
+          <div class="identite-statut">
+            <span class="pastille-statut pastille-termine" aria-hidden="true"></span>
+            <span class="nom-statut"><span data-i18n="Terminés">Terminés</span><small data-i18n="Demandes finalisées">Demandes finalisées</small></span>
+          </div>
+          <div class="valeurs-statut">
+            <strong id="nombre-termine">0</strong>
+            <span class="unite-statut" data-i18n="tickets">tickets</span>
+            <span class="pourcentage-statut" id="pourcentage-termine">0,00 %</span>
+          </div>
+        </div>
+        <div
+          class="barre-statistique"
+          id="barre-termine"
+          role="progressbar"
+          aria-label="Part des tickets terminés"
+          data-i18n-aria-label="Part des tickets terminés"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-valuetext="0,00 %"
+        >
+          <span id="remplissage-termine"></span>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <p id="erreur" class="message-erreur" role="alert" aria-live="assertive"></p>
+  <p id="statistiques-vides" class="texte-secondaire" data-i18n="Aucun ticket à analyser pour le moment." hidden>Aucun ticket à analyser pour le moment.</p>
+  <p class="note-statistiques" data-i18n="Chaque part compare un statut au nombre total de tickets. Les pourcentages sont arrondis au centième.">Chaque part compare un statut au nombre total de tickets. Les pourcentages sont arrondis au centième.</p>
+</section>
+{% endblock %}

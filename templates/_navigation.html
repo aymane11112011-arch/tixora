@@ -1,0 +1,66 @@
+<header class="application-header">
+  <a
+    class="identite-application"
+    href="{{ url_for('accueil') }}"
+    aria-label="Tixora"
+  >
+    <img class="logo-application" src="{{ url_for('static', filename='logo.svg') }}" alt="">
+    <span class="nom-application">Tixora<small data-i18n="Centre de support">Centre de support</small></span>
+  </a>
+
+  <nav
+    class="menu-principal"
+    aria-label="Navigation principale"
+    data-i18n-aria-label="Navigation principale"
+  >
+    <a
+      class="lien-menu{% if active_page == 'accueil' %} lien-menu-actif{% endif %}"
+      href="{{ url_for('accueil') }}"
+      {% if active_page == 'accueil' %}aria-current="page"{% endif %}
+      data-i18n="Vue d’ensemble"
+    >Vue d’ensemble</a>
+    <a
+      class="lien-menu{% if active_page == 'tickets' %} lien-menu-actif{% endif %}"
+      href="{{ url_for('page_tickets') }}"
+      {% if active_page == 'tickets' %}aria-current="page"{% endif %}
+      data-i18n="Tickets"
+    >Tickets</a>
+    <a
+      class="lien-menu{% if active_page == 'statistiques' %} lien-menu-actif{% endif %}"
+      href="{{ url_for('page_statistiques') }}"
+      {% if active_page == 'statistiques' %}aria-current="page"{% endif %}
+      data-i18n="Statistiques"
+    >Statistiques</a>
+    <a class="bouton-menu" href="{{ url_for('page_nouveau_ticket') }}" data-i18n="+ Créer un ticket">+ Créer un ticket</a>
+  </nav>
+
+  <div class="actions-entete">
+    <label class="language-picker" for="selecteur-langue">
+      <span data-i18n="Langue">Langue</span>
+      <select id="selecteur-langue" data-language-selector aria-label="Langue" data-i18n-aria-label="Langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="ar">العربية</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="pt">Português</option>
+        <option value="zh">中文</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ja">日本語</option>
+        <option value="ru">Русский</option>
+        <option value="tr">Türkçe</option>
+      </select>
+    </label>
+    <span
+      class="profil-administrateur"
+      data-i18n="{{ 'Administrateur' if session.get('administrateur') else 'Mon compte' }}"
+    >
+      {{ "Administrateur" if session.get("administrateur") else "Mon compte" }}
+    </span>
+    <form class="deconnexion" method="POST" action="{{ url_for('deconnexion') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="bouton-secondaire" type="submit" data-i18n="Déconnexion">Déconnexion</button>
+    </form>
+  </div>
+</header>

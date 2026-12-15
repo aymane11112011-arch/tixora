@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 190" fill="none">
+  <defs>
+    <filter id="shadow" x="17" y="10" width="248" height="174" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#243B67" flood-opacity=".15"/>
+    </filter>
+  </defs>
+  <circle cx="156" cy="92" r="78" fill="#8B7EF0" fill-opacity=".12"/>
+  <circle cx="86" cy="135" r="42" fill="#55C7B4" fill-opacity=".16"/>
+  <g filter="url(#shadow)">
+    <rect x="45" y="32" width="184" height="122" rx="17" fill="white"/>
+    <rect x="62" y="49" width="84" height="7" rx="3.5" fill="#33496B"/>
+    <rect x="62" y="63" width="54" height="5" rx="2.5" fill="#B5C0D0"/>
+    <rect x="62" y="82" width="150" height="1" fill="#EDF0F5"/>
+    <circle cx="72" cy="99" r="6" fill="#5AC1A5"/>
+    <rect x="87" y="96" width="75" height="6" rx="3" fill="#A9B6C8"/>
+    <rect x="176" y="91" width="39" height="16" rx="8" fill="#E4F4EF"/>
+    <rect x="184" y="97" width="23" height="4" rx="2" fill="#48977F"/>
+    <circle cx="72" cy="124" r="6" fill="#E5B44F"/>
+    <rect x="87" y="121" width="92" height="6" rx="3" fill="#A9B6C8"/>
+    <rect x="176" y="116" width="39" height="16" rx="8" fill="#FFF1D6"/>
+    <rect x="184" y="122" width="23" height="4" rx="2" fill="#B17A22"/>
+  </g>
+  <rect x="32" y="61" width="22" height="22" rx="8" fill="#5B6FD1"/>
+  <path d="M38 68h10m-5 0v10" stroke="white" stroke-linecap="round" stroke-width="2.3"/>
+</svg>

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Tixora | Créer un ticket{% endblock %}
+
+{% block content %}
+<section class="page-en-tete page-en-tete-illustree page-en-tete-creation">
+  <div class="page-en-tete-contenu">
+    <p class="surtitre-section" data-i18n="CENTRE DE SUPPORT">CENTRE DE SUPPORT</p>
+    <h1 data-i18n="Créer un ticket">Créer un ticket</h1>
+    <p data-i18n="Rassemblez les informations utiles pour faciliter sa prise en charge.">Rassemblez les informations utiles pour faciliter sa prise en charge.</p>
+  </div>
+  <img
+    class="illustration-page"
+    src="{{ url_for('static', filename='illustration-creer.svg') }}"
+    alt=""
+    aria-hidden="true"
+  >
+</section>
+
+<div class="creation-layout">
+  <section class="carte carte-formulaire">
+    <div class="entete-formulaire">
+      <div>
+        <p class="surtitre-section" data-i18n="FORMULAIRE">FORMULAIRE</p>
+        <h2 data-i18n="Décrivez votre demande">Décrivez votre demande</h2>
+        <p class="texte-secondaire" data-i18n="Renseignez les quatre champs pour envoyer la demande.">Renseignez les quatre champs pour envoyer la demande.</p>
+      </div>
+      <span class="indicateur-etape" data-i18n="4 champs requis">4 champs requis</span>
+    </div>
+
+    <form id="formulaire" class="formulaire-creation">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="champ-formulaire champ-large">
+        <div class="entete-champ">
+          <label for="titre" data-i18n="Titre">Titre</label>
+          <span class="compteur-caracteres" id="compteur-titre">0 / 100</span>
+        </div>
+        <input
+          id="titre"
+          name="titre"
+          type="text"
+          maxlength="100"
+          data-compteur="compteur-titre"
+          placeholder="Ex. Impossible d’accéder à mon compte"
+          data-i18n-placeholder="Ex. Impossible d’accéder à mon compte"
+          aria-describedby="aide-titre compteur-titre erreur-titre"
+          required
+        >
+        <small class="aide-champ" id="aide-titre" data-i18n="Résumez le problème en une phrase courte.">Résumez le problème en une phrase courte.</small>
+        <small class="erreur-champ" id="erreur-titre"></small>
+      </div>
+
+      <div class="champ-formulaire">
+        <label for="categorie" data-i18n="Catégorie">Catégorie</label>
+        <select id="categorie" name="categorie" aria-describedby="aide-categorie erreur-categorie" required>
+          <option value="bug" data-i18n="Bug">Bug</option>
+          <option value="amélioration" data-i18n="Amélioration">Amélioration</option>
+          <option value="question" data-i18n="Question">Question</option>
+        </select>
+        <small class="aide-champ" id="aide-categorie" data-i18n="Choisissez le sujet principal.">Choisissez le sujet principal.</small>
+        <small class="erreur-champ" id="erreur-categorie"></small>
+      </div>
+
+      <div class="champ-formulaire">
+        <label for="priorite" data-i18n="Priorité">Priorité</label>
+        <select id="priorite" name="priorite" aria-describedby="aide-priorite erreur-priorite" required>
+          <option value="basse" data-i18n="Basse">Basse</option>
+          <option value="moyenne" selected data-i18n="Moyenne">Moyenne</option>
+          <option value="haute" data-i18n="Haute">Haute</option>
+        </select>
+        <small class="aide-champ" id="aide-priorite" data-i18n="Priorité standard, adaptée à la plupart des demandes.">Priorité standard, adaptée à la plupart des demandes.</small>
+        <small class="erreur-champ" id="erreur-priorite"></small>
+      </div>
+
+      <div class="champ-formulaire champ-large">
+        <div class="entete-champ">
+          <label for="description" data-i18n="Description">Description</label>
+          <span class="compteur-caracteres" id="compteur-description">0 / 1000</span>
+        </div>
+        <textarea
+          id="description"
+          name="description"
+          rows="6"
+          maxlength="1000"
+          data-compteur="compteur-description"
+          placeholder="Expliquez ce qui se passe, les étapes pour reproduire le problème et le résultat attendu."
+          data-i18n-placeholder="Expliquez ce qui se passe, les étapes pour reproduire le problème et le résultat attendu."
+          aria-describedby="aide-description compteur-description erreur-description"
+          required
+        ></textarea>
+        <small class="aide-champ" id="aide-description" data-i18n="Évitez les mots de passe et autres informations sensibles.">Évitez les mots de passe et autres informations sensibles.</small>
+        <small class="erreur-champ" id="erreur-description"></small>
+      </div>
+
+      <p id="erreur" class="champ-large message-erreur" role="alert" aria-live="assertive"></p>
+      <p id="confirmation" class="champ-large confirmation-ticket" role="status" hidden>
+        <span data-i18n="Ticket créé avec succès.">Ticket créé avec succès.</span>
+        <a href="{{ url_for('page_tickets') }}" data-i18n="Voir la liste des tickets">Voir la liste des tickets</a>
+      </p>
+      <div class="actions-formulaire champ-large">
+        <a class="bouton-annuler" href="{{ url_for('accueil') }}" data-i18n="Annuler">Annuler</a>
+        <button type="submit" data-i18n="Créer le ticket">Créer le ticket</button>
+      </div>
+    </form>
+  </section>
+
+  <aside class="carte panneau-conseils">
+    <p class="surtitre-section" data-i18n="APRÈS L’ENVOI">APRÈS L’ENVOI</p>
+    <h2 data-i18n="Comment ça se passe ?">Comment ça se passe ?</h2>
+    <div class="statut-initial">
+      <span class="pastille-statut pastille-ouvert" aria-hidden="true"></span>
+      <span data-i18n="Statut initial">Statut initial</span>
+      <strong data-i18n="Ouvert">Ouvert</strong>
+    </div>
+    <p data-i18n="La demande sera visible dans la liste des tickets. Son statut pourra ensuite être suivi depuis l’espace Tickets.">La demande sera visible dans la liste des tickets. Son statut pourra ensuite être suivi depuis l’espace Tickets.</p>
+    <div class="conseil-description">
+      <strong data-i18n="Pour une prise en charge plus rapide">Pour une prise en charge plus rapide</strong>
+      <ul>
+        <li data-i18n="Indiquez le résultat attendu.">Indiquez le résultat attendu.</li>
+        <li data-i18n="Précisez quand le problème apparaît.">Précisez quand le problème apparaît.</li>
+        <li data-i18n="Ajoutez le message d’erreur, s’il y en a un.">Ajoutez le message d’erreur, s’il y en a un.</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+{% endblock %}

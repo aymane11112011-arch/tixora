@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Tixora | Tickets{% endblock %}
+
+{% block content %}
+<section class="page-en-tete page-en-tete-illustree">
+  <div class="page-en-tete-contenu">
+    <p class="surtitre-section" data-i18n="GESTION DU SUPPORT">GESTION DU SUPPORT</p>
+    <h1 data-i18n="Tous les tickets">Tous les tickets</h1>
+    <p data-i18n="Consultez les demandes et mettez à jour leur statut.">Consultez les demandes et mettez à jour leur statut.</p>
+  </div>
+  <img
+    class="illustration-page"
+    src="{{ url_for('static', filename='illustration-tickets.svg') }}"
+    alt=""
+    aria-hidden="true"
+  >
+</section>
+
+<section class="carte" id="tickets">
+  <div class="liste-entete">
+    <div>
+      <p class="surtitre-section" data-i18n="CENTRE DE DEMANDES">CENTRE DE DEMANDES</p>
+      <h2 data-i18n="Liste des tickets">Liste des tickets</h2>
+    </div>
+    <div class="actions-tickets">
+      <div class="filtre-tickets">
+        <label for="filtre" data-i18n="Filtrer par statut">Filtrer par statut</label>
+        <select id="filtre">
+          <option value="" data-i18n="Tous les tickets">Tous les tickets</option>
+          <option value="ouvert" data-i18n="Ouverts">Ouverts</option>
+          <option value="en cours" data-i18n="En cours">En cours</option>
+          <option value="terminé" data-i18n="Terminés">Terminés</option>
+        </select>
+      </div>
+      <a class="bouton-menu" href="{{ url_for('page_nouveau_ticket') }}" data-i18n="+ Créer un ticket">+ Créer un ticket</a>
+    </div>
+  </div>
+  <p id="erreur" class="message-erreur" role="alert" aria-live="assertive"></p>
+  <ul id="liste" aria-live="polite"></ul>
+</section>
+{% endblock %}

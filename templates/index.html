@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Tixora | Vue d’ensemble{% endblock %}
+
+{% block content %}
+<section class="banniere">
+  <div>
+    <p class="surtitre" data-i18n="ESPACE ADMINISTRATEUR">ESPACE ADMINISTRATEUR</p>
+    <h1 data-i18n="Vue d’ensemble">Vue d’ensemble</h1>
+    <p class="texte-banniere" data-i18n="Suivez les demandes et leur avancement depuis un espace unique.">Suivez les demandes et leur avancement depuis un espace unique.</p>
+  </div>
+  <div class="visuel-banniere" aria-hidden="true">
+    <img src="{{ url_for('static', filename='illustration-support.svg') }}" alt="">
+  </div>
+</section>
+
+<section class="statistiques" aria-label="Statistiques des tickets" data-i18n-aria-label="Statistiques des tickets">
+  <article class="statistique">
+    <span data-i18n="Total des tickets">Total des tickets</span>
+    <strong id="stat-total">0</strong>
+    <small data-i18n="Toutes les demandes enregistrées">Toutes les demandes enregistrées</small>
+  </article>
+  <article class="statistique">
+    <span data-i18n="Ouverts">Ouverts</span>
+    <strong id="stat-ouvert">0</strong>
+    <small data-i18n="En attente de prise en charge">En attente de prise en charge</small>
+  </article>
+  <article class="statistique">
+    <span data-i18n="En cours">En cours</span>
+    <strong id="stat-cours">0</strong>
+    <small data-i18n="En cours de traitement">En cours de traitement</small>
+  </article>
+  <article class="statistique">
+    <span data-i18n="Terminés">Terminés</span>
+    <strong id="stat-termine">0</strong>
+    <small data-i18n="Demandes finalisées">Demandes finalisées</small>
+  </article>
+</section>
+
+<p id="erreur" class="message-erreur" role="alert" aria-live="assertive"></p>
+
+<section class="carte">
+  <div class="entete-section">
+    <div>
+      <p class="surtitre-section" data-i18n="RACCOURCIS">RACCOURCIS</p>
+      <h2 data-i18n="Accéder aux espaces">Accéder aux espaces</h2>
+    </div>
+  </div>
+  <div class="cartes-raccourcis">
+    <a class="carte-raccourci" href="{{ url_for('page_tickets') }}">
+      <span class="icone-raccourci icone-tickets" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="M5.5 5.5h13A2 2 0 0 1 20.5 7.5v2a2.5 2.5 0 0 0 0 5v2a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-2a2.5 2.5 0 0 0 0-5v-2a2 2 0 0 1 2-2Z"/>
+          <path d="M9 8.5v1m0 2v1m0 2v1"/>
+        </svg>
+      </span>
+      <span>
+        <strong data-i18n="Consulter les tickets">Consulter les tickets</strong>
+        <small data-i18n="Rechercher une demande ou mettre son statut à jour.">Rechercher une demande ou mettre son statut à jour.</small>
+      </span>
+      <span class="fleche-raccourci" aria-hidden="true">→</span>
+    </a>
+    <a class="carte-raccourci" href="{{ url_for('page_statistiques') }}">
+      <span class="icone-raccourci icone-statistiques" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="M4.5 19.5h15"/>
+          <path d="M7 16v-4m5 4V7m5 9v-6"/>
+        </svg>
+      </span>
+      <span>
+        <strong data-i18n="Voir les statistiques">Voir les statistiques</strong>
+        <small data-i18n="Analyser le volume et les statuts des demandes.">Analyser le volume et les statuts des demandes.</small>
+      </span>
+      <span class="fleche-raccourci" aria-hidden="true">→</span>
+    </a>
+    <a class="carte-raccourci" href="{{ url_for('page_nouveau_ticket') }}">
+      <span class="icone-raccourci icone-creer" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="M12 5v14m-7-7h14"/>
+        </svg>
+      </span>
+      <span>
+        <strong data-i18n="Créer un ticket">Créer un ticket</strong>
+        <small data-i18n="Décrire un nouveau besoin à suivre.">Décrire un nouveau besoin à suivre.</small>
+      </span>
+      <span class="fleche-raccourci" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+{% endblock %}

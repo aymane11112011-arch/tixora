@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="{% if mode == 'inscription' %}Tixora - Créer un compte{% else %}Tixora - Connexion{% endif %}">
+    Tixora - {% if mode == "inscription" %}Créer un compte{% else %}Connexion{% endif %}
+  </title>
+  <script src="{{ url_for('static', filename='i18n.js', v='1') }}" defer></script>
+  <script src="{{ url_for('static', filename='api.js') }}" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #172b50;
+      background:
+        radial-gradient(ellipse at 8% 7%, #9daeff47 0, transparent 36%),
+        radial-gradient(ellipse at 91% 87%, #69d7c947 0, transparent 33%),
+        radial-gradient(ellipse at 72% 5%, #f3c86b2b 0, transparent 22%),
+        #f3f5fb;
+    }
+
+    .login-shell {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: min(940px, 100%);
+      min-height: 570px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #e3e9f1;
+      border-radius: 24px;
+      box-shadow: 0 28px 80px #172b501c;
+    }
+
+    .login-brand-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 42px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 82% 88%, #52c3b451 0, transparent 36%),
+        linear-gradient(145deg, #172b50 0%, #294681 67%, #365f9a 100%);
+    }
+
+    .login-brand-panel::before,
+    .login-brand-panel::after {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+      border: 1px solid #ffffff16;
+      border-radius: 50%;
+    }
+
+    .login-brand-panel::before {
+      width: 420px;
+      height: 420px;
+      right: -210px;
+      top: -165px;
+      box-shadow: 0 0 0 36px #ffffff08, 0 0 0 72px #ffffff06;
+    }
+
+    .login-brand-panel::after {
+      width: 240px;
+      height: 240px;
+      left: -145px;
+      bottom: -115px;
+    }
+
+    .login-brand,
+    .login-brand-copy,
+    .login-brand-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .logo {
+      display: block;
+      width: 42px;
+      height: 42px;
+    }
+
+    .login-kicker,
+    .login-eyebrow {
+      margin: 0 0 16px;
+      color: #80dace;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 1.5px;
+    }
+
+    .login-brand-copy h1 {
+      max-width: 360px;
+      margin: 0;
+      color: #fff;
+      font-size: clamp(32px, 4vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -1.3px;
+    }
+
+    .login-brand-copy > p:last-child {
+      max-width: 340px;
+      margin: 20px 0 0;
+      color: #d3dced;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .login-brand-footer {
+      margin: 0;
+      color: #c0cde0;
+      font-size: 12px;
+      letter-spacing: .3px;
+    }
+
+    .illustration-login {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: min(100%, 300px);
+      height: auto;
+      align-self: center;
+      margin: 0 0 -12px;
+    }
+
+    .login-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 56px;
+    }
+
+    .language-picker-auth {
+      display: grid;
+      grid-template-columns: auto minmax(130px, 1fr);
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 28px;
+      color: #53637a;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .language-picker-auth select {
+      width: 100%;
+      padding: 10px 12px;
+      color: #172b50;
+      background: #fbfcfe;
+      border: 1px solid #d9e1eb;
+      border-radius: 9px;
+      font: inherit;
+    }
+
+    .login-eyebrow {
+      margin-bottom: 12px;
+      color: #315da8;
+    }
+
+    .login-content h2 {
+      margin: 0;
+      color: #172b50;
+      font-size: 30px;
+      letter-spacing: -.6px;
+    }
+
+    .subtitle {
+      margin: 10px 0 30px;
+      color: #69788d;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .login-form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .login-form label {
+      display: grid;
+      gap: 8px;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .login-form input {
+      width: 100%;
+      padding: 13px 14px;
+      color: #172b50;
+      background: #fbfcfe;
+      border: 1px solid #d9e1eb;
+      border-radius: 9px;
+      font: inherit;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .login-form input:focus {
+      border-color: #315da8;
+      box-shadow: 0 0 0 3px #315da81c;
+    }
+
+    .login-form button {
+      margin-top: 4px;
+      padding: 14px;
+      color: #fff;
+      background: #244477;
+      border: 0;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .login-form button:hover {
+      background: #315da8;
+      transform: translateY(-1px);
+    }
+
+    .login-form button:focus-visible {
+      outline: 3px solid #80dace;
+      outline-offset: 3px;
+    }
+
+    .error {
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      color: #9b2530;
+      background: #fff1f1;
+      border: 1px solid #f4d0d0;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    #auth-error[hidden] { display: none; }
+
+    .success {
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      color: #24674f;
+      background: #eaf6f0;
+      border: 1px solid #cce9d9;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    .footer {
+      margin: 28px 0 0;
+      color: #8995a6;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .auth-link {
+      display: block;
+      margin: 18px 0 0;
+      color: #315da8;
+      font-size: 13px;
+      font-weight: 650;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .auth-link:hover { text-decoration: underline; }
+
+    .password-note {
+      margin: -8px 0 0;
+      color: #69788d;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 18px; }
+
+      .login-shell {
+        grid-template-columns: 1fr;
+        width: min(480px, 100%);
+        min-height: auto;
+      }
+
+      .login-brand-panel {
+        min-height: 210px;
+        padding: 26px 30px;
+      }
+
+      .login-brand-copy { display: none; }
+
+      .illustration-login {
+        width: 185px;
+        margin: 5px auto -18px;
+      }
+
+      .login-brand-footer { margin-top: 30px; }
+
+      .login-content { padding: 34px 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="login-shell">
+    <section class="login-brand-panel">
+      <a
+        class="login-brand"
+        href="{{ url_for('connexion') }}"
+        aria-label="Tixora, accueil connexion"
+        data-i18n-aria-label="Tixora, accueil connexion"
+      >
+        <img class="logo" src="{{ url_for('static', filename='logo.svg') }}" alt="">
+        <span>Tixora</span>
+      </a>
+
+      <div class="login-brand-copy">
+        <p class="login-kicker" data-i18n="UN SUPPORT PLUS SIMPLE">UN SUPPORT PLUS SIMPLE</p>
+        <h1><span data-i18n="Vos demandes,">Vos demandes,</span><br><span data-i18n="en toute clarté.">en toute clarté.</span></h1>
+        <p data-i18n="Centralisez les tickets, suivez leur avancement et gardez le fil de chaque demande.">Centralisez les tickets, suivez leur avancement et gardez le fil de chaque demande.</p>
+      </div>
+
+      <img
+        class="illustration-login"
+        src="{{ url_for('static', filename='illustration-support.svg') }}"
+        alt=""
+        aria-hidden="true"
+      >
+
+      <p class="login-brand-footer" data-i18n="Un espace clair pour chaque demande.">Un espace clair pour chaque demande.</p>
+    </section>
+
+    <section class="login-content">
+      <label class="language-picker-auth" for="selecteur-langue-auth">
+        <span data-i18n="Langue">Langue</span>
+        <select id="selecteur-langue-auth" data-language-selector aria-label="Langue" data-i18n-aria-label="Langue">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="ar">العربية</option>
+          <option value="de">Deutsch</option>
+          <option value="it">Italiano</option>
+          <option value="pt">Português</option>
+          <option value="zh">中文</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ja">日本語</option>
+          <option value="ru">Русский</option>
+          <option value="tr">Türkçe</option>
+        </select>
+      </label>
+      <div>
+        <p class="login-eyebrow">
+          <span data-i18n="{% if mode == 'inscription' %}NOUVEAU COMPTE{% else %}ESPACE DE SUPPORT{% endif %}">
+            {% if mode == "inscription" %}NOUVEAU COMPTE{% else %}ESPACE DE SUPPORT{% endif %}
+          </span>
+        </p>
+        <h2 data-i18n="{% if mode == 'inscription' %}Créer mon compte{% else %}Bon retour{% endif %}">
+          {% if mode == "inscription" %}Créer mon compte{% else %}Bon retour{% endif %}
+        </h2>
+        <p class="subtitle">
+          {% if mode == "inscription" %}
+            <span data-i18n="Inscrivez-vous avec votre adresse e-mail ou votre numéro de téléphone.">Inscrivez-vous avec votre adresse e-mail ou votre numéro de téléphone.</span>
+          {% else %}
+            <span data-i18n="Connectez-vous avec votre identifiant administrateur ou votre compte utilisateur.">Connectez-vous avec votre identifiant administrateur ou votre compte utilisateur.</span>
+          {% endif %}
+        </p>
+
+        {% if inscription_reussie %}
+          <p class="success" role="status" data-i18n="Votre compte est prêt. Vous pouvez vous connecter.">Votre compte est prêt. Vous pouvez vous connecter.</p>
+        {% endif %}
+        {% if erreur %}
+          <p class="error" role="alert" data-i18n-error="{{ erreur }}">{{ erreur }}</p>
+        {% endif %}
+
+        <p id="auth-error" class="error" role="alert" hidden></p>
+        <form
+          id="auth-form"
+          class="login-form"
+          data-auth-mode="{{ mode }}"
+          method="POST"
+          action="{{ url_for('inscription') if mode == 'inscription' else url_for('connexion') }}"
+        >
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          {% if mode == "inscription" %}
+            <label>
+              <span data-i18n="Adresse e-mail ou téléphone">Adresse e-mail ou téléphone</span>
+              <input
+                type="text"
+                name="identifier"
+                autocomplete="username"
+                maxlength="254"
+                value="{{ identifiant or '' }}"
+                placeholder="nom@exemple.fr ou +33 6 12 34 56 78"
+                data-i18n-placeholder="nom@exemple.fr ou +33 6 12 34 56 78"
+                required
+              >
+            </label>
+
+            <label>
+              <span data-i18n="Mot de passe">Mot de passe</span>
+              <input
+                type="password"
+                name="password"
+                autocomplete="new-password"
+                minlength="12"
+                maxlength="128"
+                required
+              >
+            </label>
+
+            <p class="password-note" data-i18n="Utilisez au moins 12 caractères. Aucun code e-mail ou SMS n’est envoyé.">Utilisez au moins 12 caractères. Aucun code e-mail ou SMS n’est envoyé.</p>
+
+            <label>
+              <span data-i18n="Confirmer le mot de passe">Confirmer le mot de passe</span>
+              <input
+                type="password"
+                name="confirm_password"
+                autocomplete="new-password"
+                minlength="12"
+                maxlength="128"
+                required
+              >
+            </label>
+          {% else %}
+            <label>
+              <span data-i18n="Identifiant">Adresse e-mail, téléphone ou identifiant administrateur</span>
+              <input type="text" name="identifier" autocomplete="username" required>
+            </label>
+
+            <label>
+              <span data-i18n="Mot de passe">Mot de passe</span>
+              <input type="password" name="password" autocomplete="current-password" required>
+            </label>
+          {% endif %}
+
+          <button type="submit">
+            <span data-i18n="{% if mode == 'inscription' %}Créer mon compte{% else %}Se connecter{% endif %}">
+              {% if mode == "inscription" %}Créer mon compte{% else %}Se connecter{% endif %}
+            </span>
+          </button>
+        </form>
+
+        {% if mode == "inscription" %}
+          <a class="auth-link" href="{{ url_for('connexion') }}" data-i18n="Déjà un compte ? Se connecter">Déjà un compte ? Se connecter</a>
+        {% else %}
+          <a class="auth-link" href="{{ url_for('inscription') }}" data-i18n="Créer un compte utilisateur">Créer un compte utilisateur</a>
+        {% endif %}
+
+        <p class="footer" data-i18n="Tixora · Espace sécurisé">Tixora · Espace sécurisé</p>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
