@@ -599,6 +599,9 @@ def verifier_csrf():
     if authorization.startswith("Bearer "):
         g.identite_api = lire_jeton_api(authorization[7:])
 
+    if request.method == "OPTIONS" and request.path.startswith("/api/"):
+        return "", 204
+
     if request.method in ("POST", "PATCH", "DELETE"):
         if (
             request.path in ("/api/auth/login", "/api/auth/register")

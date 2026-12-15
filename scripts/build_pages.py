@@ -99,6 +99,7 @@ def build_pages(api_base_url, output_dir=OUTPUT_DIR):
     )
     sortie = Path(output_dir)
     sortie.mkdir(parents=True, exist_ok=True)
+    (sortie / ".nojekyll").write_text("", encoding="utf-8")
 
     for nom_sortie, modele, contexte in pages:
         contenu = environnement.get_template(modele).render(

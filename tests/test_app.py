@@ -366,6 +366,7 @@ class ApplicationTests(unittest.TestCase):
                 },
             )
 
+        self.assertEqual(autorisee.status_code, 204)
         self.assertEqual(
             autorisee.headers.get("Access-Control-Allow-Origin"),
             "https://mon-compte.github.io",
@@ -399,6 +400,7 @@ class ApplicationTests(unittest.TestCase):
             self.assertIn('data-auth-mode="inscription"', inscription)
             self.assertNotIn("{{", index)
             self.assertTrue((Path(dossier) / "static" / "auth.js").exists())
+            self.assertTrue((Path(dossier) / ".nojekyll").exists())
             self.assertFalse((Path(dossier) / "static" / "attaque.py").exists())
 
     def test_pages_build_rejects_non_https_or_path_based_api_urls(self):

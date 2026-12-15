@@ -26,6 +26,7 @@
 
     if (reponse.status === 401 && token) {
       window.tixoraClearApiToken();
+      window.location.assign(window.tixoraLoginUrl);
     }
 
     return reponse;
