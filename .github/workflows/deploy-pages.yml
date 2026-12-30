@@ -35,6 +35,8 @@ jobs:
       - name: Build static pages for GitHub Pages
         env:
           GITHUB_PAGES: "true"
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
           API_BASE_URL: "https://demo.invalid"
         run: python scripts/build_pages.py
 
