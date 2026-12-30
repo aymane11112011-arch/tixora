@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tixora - Accueil</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/config.js"></script>
@@ -11,26 +12,64 @@
   <script src="assets/js/tickets-service.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <strong>Tixora</strong>
-    <nav>
-      <a href="index.html" class="active">Accueil</a>
-      <a href="tickets.html">Tickets</a>
-      <a href="statistiques.html">Statistiques</a>
-      <a href="nouveau_ticket.html">Nouveau ticket</a>
-      <a href="#" id="logout-link">Déconnexion</a>
-    </nav>
-  </header>
-  <main class="container">
-    <h1>Vue d'ensemble</h1>
-    <p id="user-info" style="color:#69788d"></p>
-    <section class="cards">
-      <div class="card"><h3>Total</h3><div class="value" id="stat-total">-</div></div>
-      <div class="card"><h3>Ouverts</h3><div class="value" id="stat-ouverts">-</div></div>
-      <div class="card"><h3>En cours</h3><div class="value" id="stat-en-cours">-</div></div>
-      <div class="card"><h3>Fermés</h3><div class="value" id="stat-fermes">-</div></div>
+  <div class="application">
+    <header class="application-header">
+      <a class="identite-application" href="index.html">
+        <img class="logo-application" src="assets/img/logo.svg" alt="Logo Tixora">
+        <span class="nom-application">
+          Tixora
+          <small>Gestion de tickets</small>
+        </span>
+      </a>
+      <nav class="menu-principal">
+        <a class="lien-menu lien-menu-actif" href="index.html">Accueil</a>
+        <a class="lien-menu" href="tickets.html">Tickets</a>
+        <a class="lien-menu" href="statistiques.html">Statistiques</a>
+        <a class="bouton-menu" href="nouveau_ticket.html">Nouveau ticket</a>
+      </nav>
+      <div class="actions-entete">
+        <span class="profil-administrateur" id="user-info"></span>
+        <form class="deconnexion" onsubmit="return false;">
+          <button class="bouton-secondaire" type="button" id="logout-link">Déconnexion</button>
+        </form>
+      </div>
+    </header>
+
+    <section class="banniere">
+      <div>
+        <p class="surtitre">TABLEAU DE BORD</p>
+        <h1>Vue d'ensemble</h1>
+        <p class="texte-banniere">Suivez vos tickets en temps réel avec isolation par rôle et base PostgreSQL Supabase.</p>
+      </div>
+      <div class="visuel-banniere">
+        <img src="assets/img/illustration-support.svg" alt="Illustration support Tixora">
+      </div>
     </section>
-  </main>
+
+    <section class="statistiques">
+      <div class="statistique">
+        <span>Total</span>
+        <strong id="stat-total">-</strong>
+        <small>Tickets visibles</small>
+      </div>
+      <div class="statistique">
+        <span>Ouverts</span>
+        <strong id="stat-ouverts">-</strong>
+        <small>En attente de prise en charge</small>
+      </div>
+      <div class="statistique">
+        <span>En cours</span>
+        <strong id="stat-en-cours">-</strong>
+        <small>Traitement actif</small>
+      </div>
+      <div class="statistique">
+        <span>Fermés</span>
+        <strong id="stat-fermes">-</strong>
+        <small>Résolus</small>
+      </div>
+    </section>
+  </div>
+
   <script>
     window.addEventListener("DOMContentLoaded", async () => {
       document.getElementById("logout-link")?.addEventListener("click", (e) => {
