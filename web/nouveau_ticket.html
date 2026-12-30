@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tixora - Nouveau ticket</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/supabase-client.js" defer></script>
+  <script src="assets/js/tickets-service.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <strong>Tixora</strong>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="tickets.html">Tickets</a>
+      <a href="statistiques.html">Statistiques</a>
+      <a href="nouveau_ticket.html" class="active">Nouveau ticket</a>
+      <a href="#" id="logout-link">Déconnexion</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>Nouveau ticket</h1>
+    <p id="ticket-error" class="error" hidden></p>
+    <form id="ticket-form" class="form-stack card" novalidate>
+      <label>Titre <input type="text" name="titre" required></label>
+      <label>Description <textarea name="description" rows="4"></textarea></label>
+      <label>Priorité
+        <select name="priorite">
+          <option value="basse">Basse</option>
+          <option value="normale" selected>Normale</option>
+          <option value="haute">Haute</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Créer le ticket</button>
+    </form>
+  </main>
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      document.getElementById("logout-link")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.tixoraAuth.logout();
+      });
+      const user = await window.tixoraAuth.requireAuth();
+      if (!user) return;
+      const form = document.getElementById("ticket-form");
+      const errBox = document.getElementById("ticket-error");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errBox.hidden = true;
+        try {
+          await window.tixoraTickets.createTicket({
+            titre: form.titre.value,
+            description: form.description.value,
+            priorite: form.priorite.value,
+          });
+          window.location.href = "tickets.html";
+        } catch (err) {
+          errBox.textContent = err?.message || "Erreur lors de la création.";
+          errBox.hidden = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

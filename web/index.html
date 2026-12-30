@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tixora - Accueil</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/supabase-client.js" defer></script>
+  <script src="assets/js/tickets-service.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <strong>Tixora</strong>
+    <nav>
+      <a href="index.html" class="active">Accueil</a>
+      <a href="tickets.html">Tickets</a>
+      <a href="statistiques.html">Statistiques</a>
+      <a href="nouveau_ticket.html">Nouveau ticket</a>
+      <a href="#" id="logout-link">Déconnexion</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>Vue d'ensemble</h1>
+    <p id="user-info" style="color:#69788d"></p>
+    <section class="cards">
+      <div class="card"><h3>Total</h3><div class="value" id="stat-total">-</div></div>
+      <div class="card"><h3>Ouverts</h3><div class="value" id="stat-ouverts">-</div></div>
+      <div class="card"><h3>En cours</h3><div class="value" id="stat-en-cours">-</div></div>
+      <div class="card"><h3>Fermés</h3><div class="value" id="stat-fermes">-</div></div>
+    </section>
+  </main>
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      document.getElementById("logout-link")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.tixoraAuth.logout();
+      });
+      const user = await window.tixoraAuth.requireAuth();
+      if (!user) return;
+      document.getElementById("user-info").textContent = `${user.email} (${user.role})`;
+      const stats = await window.tixoraTickets.getStats();
+      document.getElementById("stat-total").textContent = stats.total;
+      document.getElementById("stat-ouverts").textContent = stats.ouverts;
+      document.getElementById("stat-en-cours").textContent = stats.en_cours;
+      document.getElementById("stat-fermes").textContent = stats.fermes;
+    });
+  </script>
+</body>
+</html>

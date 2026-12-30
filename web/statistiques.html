@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tixora - Statistiques</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/supabase-client.js" defer></script>
+  <script src="assets/js/tickets-service.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <strong>Tixora</strong>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="tickets.html">Tickets</a>
+      <a href="statistiques.html" class="active">Statistiques</a>
+      <a href="nouveau_ticket.html">Nouveau ticket</a>
+      <a href="#" id="logout-link">Déconnexion</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>Statistiques</h1>
+    <section class="cards">
+      <div class="card"><h3>Ouverts</h3><div class="value" id="pct-ouverts">-</div></div>
+      <div class="card"><h3>En cours</h3><div class="value" id="pct-en-cours">-</div></div>
+      <div class="card"><h3>Fermés</h3><div class="value" id="pct-fermes">-</div></div>
+    </section>
+  </main>
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      document.getElementById("logout-link")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.tixoraAuth.logout();
+      });
+      const user = await window.tixoraAuth.requireAuth();
+      if (!user) return;
+      const s = await window.tixoraTickets.getStats();
+      const pct = (n) => (s.total ? Math.round((n / s.total) * 100) + "%" : "0%");
+      document.getElementById("pct-ouverts").textContent = pct(s.ouverts);
+      document.getElementById("pct-en-cours").textContent = pct(s.en_cours);
+      document.getElementById("pct-fermes").textContent = pct(s.fermes);
+    });
+  </script>
+</body>
+</html>

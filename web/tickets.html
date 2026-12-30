@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tixora - Tickets</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/supabase-client.js" defer></script>
+  <script src="assets/js/tickets-service.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <strong>Tixora</strong>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="tickets.html" class="active">Tickets</a>
+      <a href="statistiques.html">Statistiques</a>
+      <a href="nouveau_ticket.html">Nouveau ticket</a>
+      <a href="#" id="logout-link">Déconnexion</a>
+    </nav>
+  </header>
+  <main class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h1 style="margin:0">Tickets</h1>
+      <select id="filter-statut">
+        <option value="">Tous les statuts</option>
+        <option value="ouvert">Ouvert</option>
+        <option value="en_cours">En cours</option>
+        <option value="ferme">Fermé</option>
+      </select>
+    </div>
+    <table class="table">
+      <thead>
+        <tr><th>#</th><th>Titre</th><th>Priorité</th><th>Statut</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="tickets-body"></tbody>
+    </table>
+  </main>
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      document.getElementById("logout-link")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.tixoraAuth.logout();
+      });
+      const user = await window.tixoraAuth.requireAuth();
+      if (!user) return;
+      const tbody = document.getElementById("tickets-body");
+      const filter = document.getElementById("filter-statut");
+
+      async function render() {
+        const list = await window.tixoraTickets.listTickets(filter.value);
+        tbody.innerHTML = "";
+        for (const t of list) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${t.id}</td>
+            <td><strong>${t.titre}</strong><br><small style="color:#69788d">${t.description || ""}</small></td>
+            <td>${t.priorite}</td>
+            <td>${t.statut}</td>
+            <td>
+              <select data-id="${t.id}" class="status-select">
+                <option value="ouvert" ${t.statut === "ouvert" ? "selected" : ""}>ouvert</option>
+                <option value="en_cours" ${t.statut === "en_cours" ? "selected" : ""}>en_cours</option>
+                <option value="ferme" ${t.statut === "ferme" ? "selected" : ""}>ferme</option>
+              </select>
+              ${user.isAdmin ? `<button class="btn btn-danger" data-del="${t.id}" style="margin-left:8px">Supprimer</button>` : ""}
+            </td>`;
+          tbody.appendChild(tr);
+        }
+        tbody.querySelectorAll(".status-select").forEach((sel) => {
+          sel.addEventListener("change", async () => {
+            await window.tixoraTickets.updateTicketStatus(Number(sel.dataset.id), sel.value);
+            render();
+          });
+        });
+        tbody.querySelectorAll("[data-del]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            await window.tixoraTickets.deleteTicket(Number(btn.dataset.del));
+            render();
+          });
+        });
+      }
+      filter.addEventListener("change", render);
+      render();
+    });
+  </script>
+</body>
+</html>
