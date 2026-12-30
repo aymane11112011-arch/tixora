@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tixora - Tickets</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/config.js"></script>
@@ -11,33 +12,70 @@
   <script src="assets/js/tickets-service.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <strong>Tixora</strong>
-    <nav>
-      <a href="index.html">Accueil</a>
-      <a href="tickets.html" class="active">Tickets</a>
-      <a href="statistiques.html">Statistiques</a>
-      <a href="nouveau_ticket.html">Nouveau ticket</a>
-      <a href="#" id="logout-link">Déconnexion</a>
-    </nav>
-  </header>
-  <main class="container">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-      <h1 style="margin:0">Tickets</h1>
-      <select id="filter-statut">
-        <option value="">Tous les statuts</option>
-        <option value="ouvert">Ouvert</option>
-        <option value="en_cours">En cours</option>
-        <option value="ferme">Fermé</option>
-      </select>
-    </div>
-    <table class="table">
-      <thead>
-        <tr><th>#</th><th>Titre</th><th>Priorité</th><th>Statut</th><th>Actions</th></tr>
-      </thead>
-      <tbody id="tickets-body"></tbody>
-    </table>
-  </main>
+  <div class="application">
+    <header class="application-header">
+      <a class="identite-application" href="index.html">
+        <img class="logo-application" src="assets/img/logo.svg" alt="Logo Tixora">
+        <span class="nom-application">
+          Tixora
+          <small>Gestion de tickets</small>
+        </span>
+      </a>
+      <nav class="menu-principal">
+        <a class="lien-menu" href="index.html">Accueil</a>
+        <a class="lien-menu lien-menu-actif" href="tickets.html">Tickets</a>
+        <a class="lien-menu" href="statistiques.html">Statistiques</a>
+        <a class="bouton-menu" href="nouveau_ticket.html">Nouveau ticket</a>
+      </nav>
+      <div class="actions-entete">
+        <span class="profil-administrateur" id="user-info"></span>
+        <form class="deconnexion" onsubmit="return false;">
+          <button class="bouton-secondaire" type="button" id="logout-link">Déconnexion</button>
+        </form>
+      </div>
+    </header>
+
+    <section class="page-en-tete-illustree">
+      <div class="page-en-tete-contenu">
+        <p class="surtitre-section">SUIVI DES DEMANDES</p>
+        <h1>Liste des tickets</h1>
+        <p>Filtrez, mettez à jour les statuts et suivez chaque demande en un coup d'œil.</p>
+      </div>
+      <img class="illustration-page" src="assets/img/illustration-tickets.svg" alt="Illustration liste des tickets">
+    </section>
+
+    <section class="carte">
+      <div class="liste-entete">
+        <div>
+          <p class="surtitre-section">FILTRAGE</p>
+          <h2 style="margin:0">Tous les tickets</h2>
+        </div>
+        <div class="filtre-tickets">
+          <label for="filter-statut">Statut</label>
+          <select id="filter-statut">
+            <option value="">Tous les statuts</option>
+            <option value="ouvert">Ouvert</option>
+            <option value="en_cours">En cours</option>
+            <option value="ferme">Fermé</option>
+          </select>
+        </div>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Titre &amp; description</th>
+            <th>Priorité</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tickets-body"></tbody>
+      </table>
+    </section>
+  </div>
+
   <script>
     window.addEventListener("DOMContentLoaded", async () => {
       document.getElementById("logout-link")?.addEventListener("click", (e) => {
@@ -46,26 +84,32 @@
       });
       const user = await window.tixoraAuth.requireAuth();
       if (!user) return;
+      document.getElementById("user-info").textContent = `${user.email} (${user.role})`;
+
       const tbody = document.getElementById("tickets-body");
       const filter = document.getElementById("filter-statut");
 
       async function render() {
         const list = await window.tixoraTickets.listTickets(filter.value);
         tbody.innerHTML = "";
+        if (!list.length) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#68778c;padding:28px">Aucun ticket trouvé.</td></tr>`;
+          return;
+        }
         for (const t of list) {
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td>${t.id}</td>
-            <td><strong>${t.titre}</strong><br><small style="color:#69788d">${t.description || ""}</small></td>
+            <td>#${t.id}</td>
+            <td><strong>${t.titre}</strong><br><small style="color:#68778c">${t.description || ""}</small></td>
             <td>${t.priorite}</td>
             <td>${t.statut}</td>
-            <td>
-              <select data-id="${t.id}" class="status-select">
+            <td style="display:flex;gap:8px;align-items:center">
+              <select data-id="${t.id}" class="status-select" style="width:auto">
                 <option value="ouvert" ${t.statut === "ouvert" ? "selected" : ""}>ouvert</option>
                 <option value="en_cours" ${t.statut === "en_cours" ? "selected" : ""}>en_cours</option>
                 <option value="ferme" ${t.statut === "ferme" ? "selected" : ""}>ferme</option>
               </select>
-              ${user.isAdmin ? `<button class="btn btn-danger" data-del="${t.id}" style="margin-left:8px">Supprimer</button>` : ""}
+              ${user.isAdmin ? `<button class="btn-danger" data-del="${t.id}">Supprimer</button>` : ""}
             </td>`;
           tbody.appendChild(tr);
         }

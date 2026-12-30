@@ -4,33 +4,66 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tixora - Connexion</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/supabase-client.js" defer></script>
   <script src="assets/js/auth-page.js" defer></script>
 </head>
-<body>
-  <main class="auth-wrap">
-    <section class="auth-card">
-      <p style="margin:0 0 8px;color:#315da8;font-size:12px;font-weight:700;letter-spacing:1px">TIXORA</p>
-      <h1 style="margin:0 0 20px">Bon retour</h1>
-      <p id="auth-error" class="error" hidden></p>
-      <p id="auth-success" class="success" hidden></p>
-      <form id="auth-form" class="form-stack" data-auth-mode="connexion" novalidate>
-        <label>
-          Adresse e-mail
-          <input type="email" name="identifier" autocomplete="username" required>
-        </label>
-        <label>
-          Mot de passe
-          <input type="password" name="password" autocomplete="current-password" required>
-        </label>
-        <button class="btn" type="submit">Se connecter</button>
-      </form>
-      <p style="margin:18px 0 0;text-align:center;font-size:13px">
-        <a href="inscription.html" style="color:#315da8;font-weight:600">Créer un compte utilisateur</a>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-panel-left">
+      <div class="auth-brand">
+        <img src="assets/img/logo.svg" alt="Logo Tixora" width="36" height="36">
+        <span>Tixora</span>
+      </div>
+      <p class="auth-kicker">UN SUPPORT PLUS SIMPLE</p>
+      <h1>Vos demandes,<br>en toute clarté.</h1>
+      <p class="auth-lead">
+        Centralisez les tickets, suivez leur avancement et gardez le fil de chaque demande.
       </p>
+      <img class="auth-illustration" src="assets/img/illustration-support.svg" alt="Aperçu du support Tixora">
+      <p class="auth-footer-note">Un espace clair pour chaque demande.</p>
+    </section>
+
+    <section class="auth-panel-right">
+      <div class="auth-topbar">
+        <label class="auth-lang">
+          <span>Langue</span>
+          <select id="lang-select" aria-label="Langue">
+            <option value="fr" selected>Français</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="auth-form-box">
+        <p class="auth-eyebrow">ESPACE DE SUPPORT</p>
+        <h2>Bon retour</h2>
+        <p class="auth-subtitle">
+          Connectez-vous avec votre identifiant administrateur ou votre compte utilisateur.
+        </p>
+
+        <p id="auth-error" class="error" hidden></p>
+        <p id="auth-success" class="success" hidden></p>
+
+        <form id="auth-form" class="form-stack" data-auth-mode="connexion" novalidate>
+          <label>
+            Identifiant
+            <input type="email" name="identifier" autocomplete="username" placeholder="nom@exemple.com" required>
+          </label>
+          <label>
+            Mot de passe
+            <input type="password" name="password" autocomplete="current-password" required>
+          </label>
+          <button class="btn" type="submit">Se connecter</button>
+        </form>
+
+        <p class="auth-switch">
+          <a href="inscription.html">Créer un compte utilisateur</a>
+        </p>
+        <p class="auth-secure">Tixora · Espace sécurisé</p>
+      </div>
     </section>
   </main>
 </body>

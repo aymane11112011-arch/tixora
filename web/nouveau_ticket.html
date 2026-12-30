@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tixora - Nouveau ticket</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/config.js"></script>
@@ -11,32 +12,65 @@
   <script src="assets/js/tickets-service.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <strong>Tixora</strong>
-    <nav>
-      <a href="index.html">Accueil</a>
-      <a href="tickets.html">Tickets</a>
-      <a href="statistiques.html">Statistiques</a>
-      <a href="nouveau_ticket.html" class="active">Nouveau ticket</a>
-      <a href="#" id="logout-link">Déconnexion</a>
-    </nav>
-  </header>
-  <main class="container">
-    <h1>Nouveau ticket</h1>
-    <p id="ticket-error" class="error" hidden></p>
-    <form id="ticket-form" class="form-stack card" novalidate>
-      <label>Titre <input type="text" name="titre" required></label>
-      <label>Description <textarea name="description" rows="4"></textarea></label>
-      <label>Priorité
-        <select name="priorite">
-          <option value="basse">Basse</option>
-          <option value="normale" selected>Normale</option>
-          <option value="haute">Haute</option>
-        </select>
-      </label>
-      <button class="btn" type="submit">Créer le ticket</button>
-    </form>
-  </main>
+  <div class="application">
+    <header class="application-header">
+      <a class="identite-application" href="index.html">
+        <img class="logo-application" src="assets/img/logo.svg" alt="Logo Tixora">
+        <span class="nom-application">
+          Tixora
+          <small>Gestion de tickets</small>
+        </span>
+      </a>
+      <nav class="menu-principal">
+        <a class="lien-menu" href="index.html">Accueil</a>
+        <a class="lien-menu" href="tickets.html">Tickets</a>
+        <a class="lien-menu" href="statistiques.html">Statistiques</a>
+        <a class="bouton-menu" href="nouveau_ticket.html">Nouveau ticket</a>
+      </nav>
+      <div class="actions-entete">
+        <span class="profil-administrateur" id="user-info"></span>
+        <form class="deconnexion" onsubmit="return false;">
+          <button class="bouton-secondaire" type="button" id="logout-link">Déconnexion</button>
+        </form>
+      </div>
+    </header>
+
+    <section class="page-en-tete-illustree page-en-tete-creation">
+      <div class="page-en-tete-contenu">
+        <p class="surtitre-section">NOUVELLE DEMANDE</p>
+        <h1>Créer un ticket</h1>
+        <p>Décrivez clairement votre demande pour faciliter sa prise en charge.</p>
+      </div>
+      <img class="illustration-page" src="assets/img/illustration-creer.svg" alt="Illustration création de ticket">
+    </section>
+
+    <section class="carte">
+      <p id="ticket-error" class="error" hidden></p>
+      <form id="ticket-form" class="formulaire-creation" novalidate>
+        <label class="champ-formulaire">
+          Titre
+          <input type="text" name="titre" placeholder="Ex. Impossible d'exporter le rapport" required>
+        </label>
+        <label class="champ-formulaire">
+          Priorité
+          <select name="priorite">
+            <option value="basse">Basse</option>
+            <option value="normale" selected>Normale</option>
+            <option value="haute">Haute</option>
+          </select>
+        </label>
+        <label class="champ-formulaire champ-large">
+          Description
+          <textarea name="description" rows="5" placeholder="Précisez le contexte, les étapes pour reproduire ou le résultat attendu."></textarea>
+        </label>
+        <div class="champ-large" style="display:flex;justify-content:flex-end;gap:12px">
+          <a class="bouton-secondaire" href="tickets.html">Annuler</a>
+          <button class="btn" type="submit">Créer le ticket</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
   <script>
     window.addEventListener("DOMContentLoaded", async () => {
       document.getElementById("logout-link")?.addEventListener("click", (e) => {
@@ -45,11 +79,18 @@
       });
       const user = await window.tixoraAuth.requireAuth();
       if (!user) return;
+      document.getElementById("user-info").textContent = `${user.email} (${user.role})`;
+
       const form = document.getElementById("ticket-form");
       const errBox = document.getElementById("ticket-error");
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         errBox.hidden = true;
+        if (!form.titre.value.trim()) {
+          errBox.textContent = "Veuillez saisir un titre pour le ticket.";
+          errBox.hidden = false;
+          return;
+        }
         try {
           await window.tixoraTickets.createTicket({
             titre: form.titre.value,

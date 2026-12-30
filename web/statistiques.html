@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tixora - Statistiques</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/config.js"></script>
@@ -11,24 +12,64 @@
   <script src="assets/js/tickets-service.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <strong>Tixora</strong>
-    <nav>
-      <a href="index.html">Accueil</a>
-      <a href="tickets.html">Tickets</a>
-      <a href="statistiques.html" class="active">Statistiques</a>
-      <a href="nouveau_ticket.html">Nouveau ticket</a>
-      <a href="#" id="logout-link">Déconnexion</a>
-    </nav>
-  </header>
-  <main class="container">
-    <h1>Statistiques</h1>
-    <section class="cards">
-      <div class="card"><h3>Ouverts</h3><div class="value" id="pct-ouverts">-</div></div>
-      <div class="card"><h3>En cours</h3><div class="value" id="pct-en-cours">-</div></div>
-      <div class="card"><h3>Fermés</h3><div class="value" id="pct-fermes">-</div></div>
+  <div class="application">
+    <header class="application-header">
+      <a class="identite-application" href="index.html">
+        <img class="logo-application" src="assets/img/logo.svg" alt="Logo Tixora">
+        <span class="nom-application">
+          Tixora
+          <small>Gestion de tickets</small>
+        </span>
+      </a>
+      <nav class="menu-principal">
+        <a class="lien-menu" href="index.html">Accueil</a>
+        <a class="lien-menu" href="tickets.html">Tickets</a>
+        <a class="lien-menu lien-menu-actif" href="statistiques.html">Statistiques</a>
+        <a class="bouton-menu" href="nouveau_ticket.html">Nouveau ticket</a>
+      </nav>
+      <div class="actions-entete">
+        <span class="profil-administrateur" id="user-info"></span>
+        <form class="deconnexion" onsubmit="return false;">
+          <button class="bouton-secondaire" type="button" id="logout-link">Déconnexion</button>
+        </form>
+      </div>
+    </header>
+
+    <section class="page-en-tete-illustree">
+      <div class="page-en-tete-contenu">
+        <p class="surtitre-section">ANALYSE</p>
+        <h1>Statistiques</h1>
+        <p>Répartition en temps réel de vos tickets par statut.</p>
+      </div>
+      <img class="illustration-page" src="assets/img/illustration-support.svg" alt="Illustration statistiques">
     </section>
-  </main>
+
+    <section class="carte">
+      <div class="contenu-statistiques">
+        <div class="graphique-donut" id="donut-chart">
+          <div class="centre-donut">
+            <strong id="stat-total">-</strong>
+            <span>tickets</span>
+          </div>
+        </div>
+        <div class="legende-statistiques">
+          <div class="ligne-statistique">
+            <span>Ouverts</span>
+            <strong id="pct-ouverts">-</strong>
+          </div>
+          <div class="ligne-statistique">
+            <span>En cours</span>
+            <strong id="pct-en-cours">-</strong>
+          </div>
+          <div class="ligne-statistique">
+            <span>Fermés</span>
+            <strong id="pct-fermes">-</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <script>
     window.addEventListener("DOMContentLoaded", async () => {
       document.getElementById("logout-link")?.addEventListener("click", (e) => {
@@ -37,11 +78,25 @@
       });
       const user = await window.tixoraAuth.requireAuth();
       if (!user) return;
+      document.getElementById("user-info").textContent = `${user.email} (${user.role})`;
+
       const s = await window.tixoraTickets.getStats();
-      const pct = (n) => (s.total ? Math.round((n / s.total) * 100) + "%" : "0%");
-      document.getElementById("pct-ouverts").textContent = pct(s.ouverts);
-      document.getElementById("pct-en-cours").textContent = pct(s.en_cours);
-      document.getElementById("pct-fermes").textContent = pct(s.fermes);
+      const pct = (n) => (s.total ? Math.round((n / s.total) * 100) : 0);
+      const pOuverts = pct(s.ouverts);
+      const pCours = pct(s.en_cours);
+      const pFermes = pct(s.fermes);
+
+      document.getElementById("stat-total").textContent = s.total;
+      document.getElementById("pct-ouverts").textContent = `${s.ouverts} (${pOuverts}%)`;
+      document.getElementById("pct-en-cours").textContent = `${s.en_cours} (${pCours}%)`;
+      document.getElementById("pct-fermes").textContent = `${s.fermes} (${pFermes}%)`;
+
+      const donut = document.getElementById("donut-chart");
+      if (s.total > 0) {
+        const stop1 = pOuverts;
+        const stop2 = pOuverts + pCours;
+        donut.style.background = `conic-gradient(#315da8 0% ${stop1}%, #d3a24d ${stop1}% ${stop2}%, #4f9b85 ${stop2}% 100%)`;
+      }
     });
   </script>
 </body>
